@@ -35,6 +35,9 @@ export function createWebUiNativeWindowApi() {
     minimize: () => {},
     maximize: () => {},
     onMaximizeChanged: () => noopUnsubscribe,
+    // A web tab has no native hide signal. Let document visibility control WebGL canvas release.
+    isWindowShown: () => Promise.resolve(true),
+    onWindowShownChanged: () => noopUnsubscribe,
     isWindowActive: () => Promise.resolve(isWebWindowActive()),
     onWindowActiveChanged: onWebWindowActiveChanged,
     requestClose: () => {},
